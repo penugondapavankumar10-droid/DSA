@@ -3,14 +3,10 @@ class Solution:
         """
         Do not return anything, modify nums in-place instead.
         """
-        count=0
         n=len(nums)
-        j=0
-        for i in range(n):
-            if nums[i]!=0:
-                nums[j]=nums[i]
-                j+=1
-            else:
-                count+=1
-        for i in range(n-count,n):
-            nums[i]=0
+        left=0
+        for right in range(n):
+            if nums[right]!=0:
+                nums[left],nums[right]=nums[right],nums[left]
+                left+=1
+        print(nums)
